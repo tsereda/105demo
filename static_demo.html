@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Static HTTP Server Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 { color: #2c3e50; }
+        .limitation {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        code {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌐 Python's Built-in HTTP Server</h1>
+        
+        <p>This page is served by Python's <code>http.server</code> module.</p>
+        
+        <p>Command used:</p>
+        <code>python3 -m http.server 8000</code>
+        
+        <div class="limitation">
+            <strong>⚠️ Limitations:</strong>
+            <ul>
+                <li>Can only serve <strong>static files</strong></li>
+                <li>No dynamic content (can't personalize pages)</li>
+                <li>No forms processing (can't handle POST requests)</li>
+                <li>No cookies or sessions</li>
+                <li>No server-side logic</li>
+            </ul>
+        </div>
+        
+        <h3>Try These Things:</h3>
+        <ol>
+            <li>Open DevTools (F12) → Network tab</li>
+            <li>Refresh this page</li>
+            <li>Look at the request headers</li>
+            <li>Notice the server just sends the file as-is</li>
+        </ol>
+        
+        <h3>The Pivot:</h3>
+        <p>
+            This is fine for simple static sites, but what if we want:
+        </p>
+        <ul>
+            <li>Dynamic content (like showing the current time)</li>
+            <li>Forms that DO something (like login or search)</li>
+            <li>Cookies and sessions (remembering who you are)</li>
+            <li><strong>Logic on the server</strong></li>
+        </ul>
+        
+        <p><strong>That's why we need Flask!</strong></p>
+        
+        <p style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #ddd; color: #7f8c8d;">
+            💡 Now stop this server (Ctrl+C) and run: <code>python demo_app.py</code>
+        </p>
+    </div>
+</body>
+</html>

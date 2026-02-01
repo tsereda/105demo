@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>500 - Internal Server Error</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 100px auto;
+            padding: 20px;
+            background: #f0f0f0;
+            text-align: center;
+        }
+        .container {
+            background: white;
+            padding: 50px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .error-code {
+            font-size: 6em;
+            color: #e74c3c;
+            margin: 0;
+            font-weight: bold;
+        }
+        h1 {
+            color: #2c3e50;
+            margin: 10px 0;
+        }
+        p {
+            color: #7f8c8d;
+            line-height: 1.6;
+        }
+        .info-box {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        a {
+            display: inline-block;
+            margin: 10px;
+            padding: 12px 24px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        a:hover {
+            background: #2980b9;
+        }
+        .emoji {
+            font-size: 3em;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="emoji">💥</div>
+        <div class="error-code">500</div>
+        <h1>Internal Server Error</h1>
+        <p>Oops! Something went wrong on the server.</p>
+        
+        <div class="info-box">
+            <strong>🔍 What just happened?</strong>
+            <ul style="text-align: left; margin: 10px 0;">
+                <li>The server tried to execute code that caused an error</li>
+                <li>In this demo, it was an intentional division by zero</li>
+                <li>The server responded with <strong>500 Internal Server Error</strong></li>
+                <li>In production, you'd see error logs to debug this</li>
+            </ul>
+            <strong>DevTools Check:</strong> The Network tab shows "500" in red. The request failed on the server side.
+        </div>
+        
+        <a href="/">Go Home</a>
+        <a href="/error-demo">Back to Error Demo</a>
+    </div>
+</body>
+</html>

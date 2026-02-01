@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome Back!</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        h1 { 
+            color: #27ae60;
+            font-size: 2.5em;
+        }
+        .cookie-icon {
+            font-size: 5em;
+            margin: 20px 0;
+        }
+        .info-box {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        .button-group {
+            margin-top: 30px;
+        }
+        a, button {
+            display: inline-block;
+            margin: 5px;
+            padding: 10px 20px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        a:hover, button:hover {
+            background: #2980b9;
+        }
+        .logout {
+            background: #e74c3c;
+        }
+        .logout:hover {
+            background: #c0392b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="cookie-icon">🍪</div>
+        <h1>Welcome back, {{ username }}!</h1>
+        
+        <p style="font-size: 1.2em;">You've visited <strong>{{ visit_count }}</strong> time(s) this session.</p>
+        
+        <div class="info-box">
+            <strong>✅ Cookie Magic in Action!</strong>
+            <ul>
+                <li>Your username is stored in a <strong>cookie</strong></li>
+                <li>Your browser automatically sends it with every request</li>
+                <li>The server reads it and personalizes this page</li>
+                <li>HTTP is stateless, but cookies create "memory"</li>
+            </ul>
+            
+            <strong>🔍 Inspect it:</strong>
+            <ol>
+                <li>DevTools → <strong>Application</strong> → Cookies → localhost:5000</li>
+                <li>See <code>username</code> and <code>visit_count</code> cookies?</li>
+                <li>DevTools → <strong>Network</strong> → Any request → Headers</li>
+                <li>Look for <code>Cookie: username={{ username }}; visit_count={{ visit_count }}</code></li>
+            </ol>
+        </div>
+        
+        <div class="button-group">
+            <a href="/visit">Increment Visit Counter</a>
+            <a href="/logout" class="logout">Logout (Delete Cookies)</a>
+        </div>
+        
+        <div style="margin-top: 20px;">
+            <a href="/" style="background: #95a5a6;">← Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTTP Status Code Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 700px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 { color: #2c3e50; }
+        .status-code {
+            background: #ecf0f1;
+            border-left: 4px solid #e74c3c;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .status-code h3 {
+            margin-top: 0;
+            color: #e74c3c;
+        }
+        button, .button {
+            display: inline-block;
+            padding: 12px 24px;
+            margin: 10px 5px;
+            font-size: 16px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        button:hover, .button:hover {
+            background: #c0392b;
+        }
+        .info-box {
+            background: #e8f4f8;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        a.home {
+            display: inline-block;
+            margin-top: 20px;
+            color: #3498db;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background: #34495e;
+            color: white;
+        }
+        tr:hover {
+            background: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚨 HTTP Status Code Demo</h1>
+        
+        <div class="info-box">
+            <strong>🔍 Before clicking:</strong>
+            <ul>
+                <li>Open DevTools → <strong>Network</strong> tab</li>
+                <li>Check "Preserve log" so requests don't disappear</li>
+                <li>Click the buttons below</li>
+                <li>Watch the status codes in the Network tab!</li>
+            </ul>
+        </div>
+        
+        <h2>Common HTTP Status Codes</h2>
+        <table>
+            <tr>
+                <th>Code</th>
+                <th>Name</th>
+                <th>Meaning</th>
+            </tr>
+            <tr>
+                <td><strong>200</strong></td>
+                <td>OK</td>
+                <td>Success! Everything worked.</td>
+            </tr>
+            <tr>
+                <td><strong>301</strong></td>
+                <td>Moved Permanently</td>
+                <td>Resource has moved to a new URL.</td>
+            </tr>
+            <tr>
+                <td><strong>302</strong></td>
+                <td>Found (Redirect)</td>
+                <td>Temporary redirect to another page.</td>
+            </tr>
+            <tr>
+                <td><strong>404</strong></td>
+                <td>Not Found</td>
+                <td>The requested resource doesn't exist.</td>
+            </tr>
+            <tr>
+                <td><strong>500</strong></td>
+                <td>Internal Server Error</td>
+                <td>Server encountered an error.</td>
+            </tr>
+        </table>
+        
+        <h2>Try Triggering Errors</h2>
+        
+        <div class="status-code">
+            <h3>404 - Not Found</h3>
+            <p>Click this to request a page that doesn't exist:</p>
+            <a href="/trigger-404" class="button">Trigger 404 Error</a>
+        </div>
+        
+        <div class="status-code">
+            <h3>500 - Internal Server Error</h3>
+            <p>Click this to cause a server error (division by zero):</p>
+            <a href="/trigger-500" class="button">Trigger 500 Error</a>
+        </div>
+        
+        <div class="info-box">
+            <strong>💡 What to Look For:</strong>
+            <ol>
+                <li>In the Network tab, the status code will be shown in red if it's an error</li>
+                <li>4xx errors = client-side problems (bad request, not found, forbidden)</li>
+                <li>5xx errors = server-side problems (server crash, database error)</li>
+                <li>The browser may show a custom error page, but the status code is still in the headers</li>
+            </ol>
+        </div>
+        
+        <a href="/" class="home">← Back to Home</a>
+    </div>
+</body>
+</html>

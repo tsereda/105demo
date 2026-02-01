@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guestbook</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 { 
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 { color: #34495e; }
+        .welcome-box {
+            background: #e8f4f8;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .form-group {
+            margin: 15px 0;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #34495e;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            background: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #229954;
+        }
+        .messages {
+            margin-top: 40px;
+        }
+        .message {
+            background: #f9f9f9;
+            border-left: 4px solid #95a5a6;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        .message-header {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+        .message-timestamp {
+            font-size: 0.85em;
+            color: #7f8c8d;
+        }
+        .message-text {
+            margin-top: 8px;
+            line-height: 1.5;
+        }
+        .empty-state {
+            text-align: center;
+            color: #7f8c8d;
+            padding: 40px;
+            font-style: italic;
+        }
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #3498db;
+            text-decoration: none;
+        }
+        .info-box {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 20px 0;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📖 Guestbook Demo</h1>
+        
+        <div class="welcome-box">
+            <p><strong>Logged in as:</strong> {{ username }}</p>
+            <p style="font-size: 0.9em; margin-top: 5px; color: #7f8c8d;">
+                (Your name comes from the cookie. If you see "Guest", go to the <a href="/cookie-demo">Cookie Demo</a> to log in first!)
+            </p>
+        </div>
+        
+        <div class="info-box">
+            <strong>🎯 This demo combines everything:</strong>
+            <ul style="margin: 10px 0;">
+                <li><strong>Cookies:</strong> Reading your username from a cookie</li>
+                <li><strong>GET request:</strong> Loading this page and displaying messages</li>
+                <li><strong>POST request:</strong> Submitting the form</li>
+                <li><strong>Server state:</strong> Messages stored in memory (resets when server restarts)</li>
+            </ul>
+        </div>
+        
+        <h2>✍️ Sign the Guestbook</h2>
+        <form action="/guestbook/sign" method="POST">
+            <div class="form-group">
+                <label for="name">Your Name:</label>
+                <input type="text" id="name" name="name" value="{{ username }}" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="message">Your Message:</label>
+                <textarea id="message" name="message" required placeholder="Leave a message..."></textarea>
+            </div>
+            
+            <button type="submit">📝 Sign Guestbook</button>
+        </form>
+        
+        <div class="messages">
+            <h2>💬 Messages ({{ messages|length }})</h2>
+            
+            {% if messages %}
+                {% for msg in messages|reverse %}
+                <div class="message">
+                    <div class="message-header">
+                        {{ msg.name }}
+                        <span class="message-timestamp">• {{ msg.timestamp }}</span>
+                    </div>
+                    <div class="message-text">{{ msg.message }}</div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-state">
+                    No messages yet. Be the first to sign! 🎉
+                </div>
+            {% endif %}
+        </div>
+        
+        <a href="/">← Back to Home</a>
+    </div>
+</body>
+</html>

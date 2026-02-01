@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie Demo - Login</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 { color: #2c3e50; }
+        .instructions {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+            margin: 10px 0;
+        }
+        input:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #2980b9;
+        }
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #3498db;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🍪 Cookie Demo - Login</h1>
+        
+        <p>Enter your username to get a cookie!</p>
+        
+        <div class="instructions">
+            <strong>🔍 What to watch:</strong>
+            <ol>
+                <li>Open DevTools → <strong>Network</strong> tab</li>
+                <li>Also open DevTools → <strong>Application</strong> tab → Cookies</li>
+                <li>Submit the form</li>
+                <li>In Network tab: Look for <code>Set-Cookie</code> header in the response</li>
+                <li>In Application tab: See your cookie appear!</li>
+            </ol>
+        </div>
+        
+        <form action="/login" method="POST">
+            <input type="text" name="username" placeholder="Enter your username" required>
+            <button type="submit">Set Cookie & Login</button>
+        </form>
+        
+        <a href="/">← Back to Home</a>
+    </div>
+</body>
+</html>

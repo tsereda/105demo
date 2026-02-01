@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greeting</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        h1 { 
+            color: #2c3e50;
+            font-size: 2.5em;
+        }
+        .color-box {
+            width: 100px;
+            height: 100px;
+            margin: 20px auto;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            background-color: {{ color }};
+        }
+        .info-box {
+            background: #e8f4f8;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        a {
+            display: inline-block;
+            margin: 10px;
+            padding: 10px 20px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        a:hover {
+            background: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Hello, {{ name }}! 👋</h1>
+        
+        <p style="font-size: 1.2em;">Your favorite color is:</p>
+        <div class="color-box"></div>
+        <p style="font-size: 1.5em; font-weight: bold; color: {{ color }};">{{ color.upper() }}</p>
+        
+        <div class="info-box">
+            <strong>🔍 What just happened?</strong>
+            <ol>
+                <li>You submitted a form with <strong>POST</strong> method</li>
+                <li>Your browser sent the form data in the request <strong>body</strong></li>
+                <li>The server extracted <code>name="{{ name }}"</code> and <code>color="{{ color }}"</code></li>
+                <li>The server generated this HTML with your data</li>
+                <li>The server sent it back with <strong>200 OK</strong> status</li>
+            </ol>
+            <p><strong>DevTools Check:</strong> Look at the POST request in the Network tab. See the Form Data section?</p>
+        </div>
+        
+        <div>
+            <a href="/form-demo">← Try Again</a>
+            <a href="/">Home</a>
+        </div>
+    </div>
+</body>
+</html>

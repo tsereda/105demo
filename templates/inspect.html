@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Inspector</title>
+    <style>
+        body {
+            font-family: 'Courier New', monospace;
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #1e1e1e;
+            color: #d4d4d4;
+        }
+        .container {
+            background: #252526;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+        h1 { 
+            color: #4ec9b0;
+            border-bottom: 2px solid #4ec9b0;
+            padding-bottom: 10px;
+            font-family: Arial, sans-serif;
+        }
+        h2 {
+            color: #569cd6;
+            margin-top: 30px;
+            font-family: Arial, sans-serif;
+        }
+        .info-grid {
+            display: grid;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .info-row {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            padding: 10px;
+            background: #1e1e1e;
+            border-left: 3px solid #569cd6;
+            border-radius: 3px;
+        }
+        .info-label {
+            color: #9cdcfe;
+            font-weight: bold;
+        }
+        .info-value {
+            color: #ce9178;
+            word-break: break-all;
+        }
+        .section {
+            background: #1e1e1e;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        code {
+            background: #1e1e1e;
+            color: #ce9178;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #0e639c;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-family: Arial, sans-serif;
+        }
+        a:hover {
+            background: #1177bb;
+        }
+        .note {
+            background: #3c3c3c;
+            border-left: 4px solid #dcdcaa;
+            padding: 15px;
+            margin: 20px 0;
+            color: #dcdcaa;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Request Inspector</h1>
+        
+        <p style="color: #9cdcfe; font-family: Arial, sans-serif;">
+            This page shows you everything your browser sent in the HTTP request:
+        </p>
+        
+        <div class="note">
+            <strong>💡 Fun Fact:</strong> All of this information is sent with EVERY request you make on the web. 
+            This is why privacy matters and why HTTPS is important!
+        </div>
+        
+        <h2>📊 Request Details</h2>
+        <div class="info-grid">
+            {% for label, value in request_info.items() %}
+                <div class="info-row">
+                    <div class="info-label">{{ label }}:</div>
+                    <div class="info-value">{{ value }}</div>
+                </div>
+            {% endfor %}
+        </div>
+        
+        <h2>🍪 Your Cookies</h2>
+        <div class="section">
+            {% if request_info.Cookies %}
+                {% for key, value in request_info.Cookies.items() %}
+                    <div style="margin: 10px 0;">
+                        <span style="color: #9cdcfe;">{{ key }}</span> = 
+                        <span style="color: #ce9178;">"{{ value }}"</span>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p style="color: #7f8c8d;">No cookies set. Visit the <a href="/cookie-demo">Cookie Demo</a> to set some!</p>
+            {% endif %}
+        </div>
+        
+        <h2>🔬 What This Means</h2>
+        <div class="section" style="font-family: Arial, sans-serif; line-height: 1.6;">
+            <p><strong style="color: #569cd6;">User Agent:</strong> Identifies your browser and OS. Websites use this to serve compatible content.</p>
+            
+            <p><strong style="color: #569cd6;">Accept:</strong> Tells the server what content types you can handle (HTML, JSON, images, etc.)</p>
+            
+            <p><strong style="color: #569cd6;">Accept-Language:</strong> Your preferred languages. Sites use this for internationalization.</p>
+            
+            <p><strong style="color: #569cd6;">Accept-Encoding:</strong> Compression formats you support (gzip, deflate). Saves bandwidth!</p>
+            
+            <p><strong style="color: #569cd6;">Cookies:</strong> Your "session memory". Automatically sent with every request to this domain.</p>
+        </div>
+        
+        <div class="note">
+            <strong>🔍 Try This:</strong> Open DevTools → Network tab, click any request, and go to the "Headers" section. 
+            You'll see all of this information and more!
+        </div>
+        
+        <a href="/">← Back to Home</a>
+    </div>
+</body>
+</html>
